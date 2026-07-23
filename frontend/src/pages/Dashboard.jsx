@@ -95,8 +95,8 @@ export default function Dashboard() {
   const { user, updateProfile } = useAuth()
   const { serie, setSerie, historique } = useSimulation()
 
-  const prenom = user?.prenom || user?.name?.split(' ')[0] || 'Bachelier(ère)'
-  const prenomAffiche = (prenom || '').toString().trim().toUpperCase()
+  const prenomRaw = user?.prenom || user?.name?.split(' ')[0] || 'Bachelier(ère)'
+  const prenomAffiche = prenomRaw.charAt(0).toUpperCase() + prenomRaw.slice(1).toLowerCase()
 
   const serieActive = serie || user?.bacSerie || null
   const serieInfo = serieActive ? SERIE_HIGHLIGHTS[serieActive] : null
@@ -121,8 +121,8 @@ export default function Dashboard() {
       {/* En-tête : Bienvenue + Sélecteur de série */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium tracking-wide uppercase">Bienvenue,</p>
-          <h1 className="font-display font-extrabold text-5xl sm:text-6xl uppercase tracking-wide text-royal-900 dark:text-white leading-none mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold tracking-wider uppercase">Bienvenue,</p>
+          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-royal-900 dark:text-white mt-0.5">
             {prenomAffiche}
           </h1>
           {user?.bacSerie && (
