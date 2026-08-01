@@ -140,17 +140,18 @@ function convert(rawData) {
     const quotaBourse = (item.b === null || item.b === undefined) ? 0 : item.b;
     const quotaAide = (item.a === null || item.a === undefined) ? 0 : item.a;
     const modeEntree = item.m || 'Classement';
-    const bacArr = parseBacSeries(item.bac || '');
-    const matieres = parseMatieres(item.mat || '');
+    const bacArr = parseBacSeries(item.r || item.bac || '');
+    const matieres = parseMatieres(item.s || item.mat || '');
     const debouches = parseDebouches(item.d || '');
     const secteur = getSecteur(filiere, etablissement, item.d || '');
     const id = generateId(universite, etablissement, filiere);
     
     // Build matieresParSerie for mixed series
+    const matStr = item.s || item.mat;
     let matieresParSerie = null;
-    if (item.mat && item.mat.includes('/')) {
+    if (matStr && matStr.includes('/')) {
       // Has variant matieres per series
-      matieresParSerie = buildMatieresParSerie(item.mat, bacArr);
+      matieresParSerie = buildMatieresParSerie(matStr, bacArr);
     }
     
     const entry = {

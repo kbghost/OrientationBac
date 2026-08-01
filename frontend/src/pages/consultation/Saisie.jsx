@@ -31,7 +31,7 @@ export default function ConsultationSaisie() {
 
       <div className="text-center mb-8">
         <span className="chip border-transparent bg-benin-gold text-royal-900 mx-auto">
-          <Sparkles size={12} /> Consultation Bourse — 300 FCFA
+          <Sparkles size={12} /> Consultation Bourse
         </span>
         <h1 className="font-display font-extrabold text-3xl mt-3">Trouvez vos 6 meilleures chances de bourse</h1>
         <p className="text-slate-500 dark:text-slate-400 mt-2 max-w-xl mx-auto">
@@ -117,10 +117,10 @@ export default function ConsultationSaisie() {
         <motion.button
           whileTap={{ scale: 0.97 }}
           disabled={!canProceed}
-          onClick={() => navigate('/consultation/paywall')}
+          onClick={() => navigate('/consultation/resultats')}
           className="btn-gold w-full"
         >
-          Lancer la recherche (300 FCFA) <ArrowRight size={18} />
+          Lancer la recherche <ArrowRight size={18} />
         </motion.button>
       </div>
     </div>
