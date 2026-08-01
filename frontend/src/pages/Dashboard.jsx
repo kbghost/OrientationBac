@@ -213,11 +213,9 @@ export default function Dashboard() {
       </motion.div>
 
       {/* Stats */}
-      <div className="grid sm:grid-cols-4 gap-4 mb-10">
-        <StatCard icon={GraduationCap} label="Filières dans la base" value={FILIERES.length} accent="royal" />
+      <div className="grid sm:grid-cols-2 gap-4 mb-10">
         <StatCard icon={Building2} label="Universités publiques" value={UNIVERSITES.length} accent="green" />
         <StatCard icon={History} label="Recherches faites" value={historique.length} accent="gold" />
-        <StatCard icon={Sparkles} label="Votre statut" value={user?.isPremium ? 'Premium' : 'Gratuit'} accent="royal" />
       </div>
 
       {/* Cartes fonctionnalités — réordonnées selon la série si applicable */}

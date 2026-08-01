@@ -43,7 +43,7 @@ function HeuristiqueNotice({ serie, totalEligibles }) {
             — elles ne constituent pas une garantie d'admission.
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-500 mt-1">
-            Série {serie} · {totalEligibles} filières analysées · Formule : moyenne pondérée + sélectivité + cohérence série/secteur
+            Série {serie} · Formule : moyenne pondérée + sélectivité + cohérence série/secteur
           </p>
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function ConsultationResultats() {
             Vos 6 pistes de bourse
           </h1>
           <p className="text-slate-500 dark:text-slate-400">
-            Série {serie} · {matching.totalEligibles} filières analysées
+            Série {serie}
             {reveDetail && <> · Rêve : « {reveDetail} »</>}
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function ConsultationResultats() {
 
       {matching.couvertureLimitee && (
         <div className="card p-4 mb-6 bg-amber-50 dark:bg-amber-900/10 text-amber-700 dark:text-amber-400 text-sm flex items-center gap-2">
-          <Info size={16} /> Couverture limitée pour cette série dans notre base actuelle ({matching.totalEligibles} filière(s) analysée(s)). Les résultats ci-dessous restent les meilleurs disponibles.
+          <Info size={16} /> Couverture limitée pour cette série dans notre base actuelle. Les résultats ci-dessous restent les meilleurs disponibles.
         </div>
       )}
 
@@ -326,7 +326,7 @@ export default function ConsultationResultats() {
         <p>
           <strong>Rappel méthode :</strong> Classement obtenu en croisant votre moyenne pondérée officielle
           (formule Guide MESRS, matières fondamentales × coefficients de votre série) avec la sélectivité
-          estimée de chaque filière, sur les {matching.totalEligibles} filières où toutes vos
+          estimée de chaque filière, sur l'ensemble des filières où toutes vos
           matières de classement étaient disponibles pour la série {serie}.{' '}
           <strong>Ce n'est pas une garantie d'admission</strong> — le classement réel est décidé par la
           commission nationale sur la base de toutes les candidatures reçues sur apresmonbac.bj.
