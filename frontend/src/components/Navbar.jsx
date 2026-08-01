@@ -133,8 +133,8 @@ export default function Navbar() {
           {user ? (
             <ProfileMenu />
           ) : (
-            <Link to="/onboarding" className="hidden sm:inline-flex btn-primary !py-2 !px-4">
-              <LogIn size={16} /> Se connecter
+            <Link to="/onboarding" className="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-royal-700 dark:hover:text-white transition px-2 py-1.5">
+              <LogIn size={14} /> Connexion
             </Link>
           )}
 
@@ -170,8 +170,8 @@ export default function Navbar() {
               </NavLink>
             ))}
             {!user && (
-              <Link to="/onboarding" onClick={() => setOpen(false)} className="btn-primary w-full mt-2">
-                <LogIn size={16} /> Se connecter
+              <Link to="/onboarding" onClick={() => setOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-royal-700">
+                <LogIn size={14} /> Connexion
               </Link>
             )}
           </motion.div>

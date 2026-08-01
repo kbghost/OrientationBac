@@ -7,7 +7,6 @@ import autoTable from 'jspdf-autotable'
 import confetti from 'canvas-confetti'
 import { useMatching } from '../../context/MatchingContext.jsx'
 import { useSimulation } from '../../context/SimulationContext.jsx'
-import { useAuth } from '../../context/AuthContext.jsx'
 import { matcherFilieresPourBourse } from '../../utils/algorithmeOrientation.js'
 import ProbabilityBar from '../../components/ProbabilityBar.jsx'
 import FaculteBadge from '../../components/FaculteBadge.jsx'
@@ -94,36 +93,15 @@ function FaculteConseilleeCard({ piste, role }) {
 }
 
 export default function ConsultationResultats() {
-  const { serie, lv1, lv2, notes, passion, reveDetail, isPaid, resultats, setResultats, reset } = useMatching()
+  const { serie, lv1, lv2, notes, passion, reveDetail, resultats, setResultats, reset } = useMatching()
   const { enregistrerDansHistorique } = useSimulation()
-  const { user, updateProfile } = useAuth()
   const hasFiredConfetti = useRef(false)
-  const hasMarkedPremium = useRef(false)
   const hasSaved = useRef(false)
 
   const matching = useMemo(() => {
     if (!serie || Object.keys(notes).length === 0) return null
     return matcherFilieresPourBourse(serie, notes, passion || null, lv1, lv2)
   }, [serie, lv1, lv2, notes, passion])
-
-  useEffect(() => {
-    if (matching && matching.top6.length > 0 && !hasSaved.current) {
-      hasSaved.current = true
-      setResultats(matching)
-      enregistrerDansHistorique({
-        type: 'consultation',
-        serie,
-        filieres: matching.top6.map(t => ({ nom: t.filiere.filiere, universite: t.filiere.universite, moyenne: t.moyenne, statut: t.proba.statut })),
-      })
-    }
-  }, [matching, serie, setResultats, enregistrerDansHistorique])
-
-  useEffect(() => {
-    if (!hasMarkedPremium.current && isPaid && user && !user.isPremium) {
-      hasMarkedPremium.current = true
-      updateProfile({ isPremium: true })
-    }
-  }, [isPaid, user, updateProfile])
 
   useEffect(() => {
     if (!hasFiredConfetti.current && matching?.top6.some(t => t.proba.statut === 'bourse')) {

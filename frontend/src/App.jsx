@@ -26,12 +26,6 @@ const Comparateur = lazy(() => import('./pages/Comparateur.jsx'))
 const Profil = lazy(() => import('./pages/Profil.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
-function Home() {
-  const { user } = useAuth()
-  if (user) return <Navigate to="/dashboard" replace />
-  return <Landing />
-}
-
 export default function App() {
   const location = useLocation()
   const { user } = useAuth()
@@ -44,19 +38,19 @@ export default function App() {
         <Suspense fallback={<PageSkeleton />}>
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+              <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
               <Route path="/onboarding" element={<PageTransition><Onboarding /></PageTransition>} />
               <Route path="/dashboard" element={<ProtectedRoute><PageTransition><Dashboard /></PageTransition></ProtectedRoute>} />
-              <Route path="/simulateur/saisie" element={<ProtectedRoute><PageTransition><Saisie /></PageTransition></ProtectedRoute>} />
-              <Route path="/simulateur/resultats" element={<ProtectedRoute><PageTransition><Resultats /></PageTransition></ProtectedRoute>} />
-              <Route path="/consultation/saisie" element={<ProtectedRoute><PageTransition><ConsultationSaisie /></PageTransition></ProtectedRoute>} />
-              <Route path="/consultation/paywall" element={<ProtectedRoute><PageTransition><ConsultationPaywall /></PageTransition></ProtectedRoute>} />
-              <Route path="/consultation/resultats" element={<ProtectedRoute><PageTransition><ConsultationResultats /></PageTransition></ProtectedRoute>} />
-              <Route path="/universites" element={<ProtectedRoute><PageTransition><Universites /></PageTransition></ProtectedRoute>} />
-              <Route path="/debouches-pro" element={<ProtectedRoute><PageTransition><DebouchesPro /></PageTransition></ProtectedRoute>} />
-              <Route path="/quiz" element={<ProtectedRoute><PageTransition><Quiz /></PageTransition></ProtectedRoute>} />
+              <Route path="/simulateur/saisie" element={<PageTransition><Saisie /></PageTransition>} />
+              <Route path="/simulateur/resultats" element={<PageTransition><Resultats /></PageTransition>} />
+              <Route path="/consultation/saisie" element={<PageTransition><ConsultationSaisie /></PageTransition>} />
+              <Route path="/consultation/paywall" element={<PageTransition><ConsultationPaywall /></PageTransition>} />
+              <Route path="/consultation/resultats" element={<PageTransition><ConsultationResultats /></PageTransition>} />
+              <Route path="/universites" element={<PageTransition><Universites /></PageTransition>} />
+              <Route path="/debouches-pro" element={<PageTransition><DebouchesPro /></PageTransition>} />
+              <Route path="/quiz" element={<PageTransition><Quiz /></PageTransition>} />
               <Route path="/historique" element={<ProtectedRoute><PageTransition><Historique /></PageTransition></ProtectedRoute>} />
-              <Route path="/comparateur" element={<ProtectedRoute><PageTransition><Comparateur /></PageTransition></ProtectedRoute>} />
+              <Route path="/comparateur" element={<PageTransition><Comparateur /></PageTransition>} />
               <Route path="/profil" element={<ProtectedRoute><PageTransition><Profil /></PageTransition></ProtectedRoute>} />
               <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>
