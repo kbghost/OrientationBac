@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
             Outil indépendant de simulation d'orientation universitaire, basé sur le Guide
-            d'Orientation MESRS 2024-2025.
+            d'Orientation MESRS 2026-2027.
           </p>
         </div>
         <div>
