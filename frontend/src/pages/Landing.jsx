@@ -96,7 +96,7 @@ export default function Landing() {
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}
               className="flex flex-wrap gap-3 mb-10"
             >
-              <Link to="/onboarding" className="btn-gold">
+              <Link to="/consultation/saisie" className="btn-gold">
                 Commencer gratuitement <ArrowRight size={18} />
               </Link>
               <a href="#fonctionnalites" className="btn-outline !text-white !border-white/40 hover:!bg-white/10">
@@ -104,11 +104,7 @@ export default function Landing() {
               </a>
             </motion.div>
 
-            <div className="grid grid-cols-3 gap-4 max-w-md">
-              <div>
-                <p className="font-display font-extrabold text-2xl text-white"><CountUp value={FILIERES.length} />+</p>
-                <p className="text-xs text-slate-300">Filières référencées</p>
-              </div>
+            <div className="grid grid-cols-2 gap-4 max-w-md">
               <div>
                 <p className="font-display font-extrabold text-2xl text-white"><CountUp value={UNIVERSITES.length} /></p>
                 <p className="text-xs text-slate-300">Universités publiques</p>
@@ -243,7 +239,7 @@ export default function Landing() {
           <p className="text-slate-200 mb-6 max-w-xl mx-auto">
             Rejoignez les bacheliers qui abordent leurs 3 choix avec une vraie stratégie.
           </p>
-          <Link to="/onboarding" className="btn-gold">
+          <Link to="/consultation/saisie" className="btn-gold">
             Créer ma simulation <ArrowRight size={18} />
           </Link>
           <p className="text-xs text-slate-300 mt-4 flex items-center justify-center gap-1">
