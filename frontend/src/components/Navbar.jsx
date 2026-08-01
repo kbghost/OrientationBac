@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Sun, Moon, Menu, X, Search, Wand2, History, Scale, LogIn, Sparkles } from 'lucide-react'
+import { Sun, Moon, Menu, X, Search, Wand2, Scale, Sparkles } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext.jsx'
-import { useAuth } from '../context/AuthContext.jsx'
 import Logo from './Logo.jsx'
-import ProfileMenu from './ProfileMenu.jsx'
 import CommandPalette from './CommandPalette.jsx'
 
 const links = [
@@ -18,12 +16,10 @@ const links = [
 const quickLinks = [
   { to: '/comparateur', icon: Scale, label: 'Comparateur' },
   { to: '/quiz', icon: Wand2, label: "Test d'orientation" },
-  { to: '/historique', icon: History, label: 'Historique' },
 ]
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme()
-  const { user } = useAuth()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -130,14 +126,6 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
 
-          {user ? (
-            <ProfileMenu />
-          ) : (
-            <Link to="/onboarding" className="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-royal-700 dark:hover:text-white transition px-2 py-1.5">
-              <LogIn size={14} /> Connexion
-            </Link>
-          )}
-
           <button className="md:hidden p-2 rounded-lg" onClick={() => setOpen(o => !o)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -169,11 +157,6 @@ export default function Navbar() {
                 {l.icon ? <l.icon size={16} /> : null} {l.label}
               </NavLink>
             ))}
-            {!user && (
-              <Link to="/onboarding" onClick={() => setOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-royal-700">
-                <LogIn size={14} /> Connexion
-              </Link>
-            )}
           </motion.div>
         )}
       </AnimatePresence>

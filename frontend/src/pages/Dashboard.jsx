@@ -2,7 +2,6 @@ import React, { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GraduationCap, Calculator, Building2, Briefcase, ArrowRight, Sparkles, Wand2, History, Gift, Target, TrendingUp, Info } from 'lucide-react'
-import { useAuth } from '../context/AuthContext.jsx'
 import { useSimulation } from '../context/SimulationContext.jsx'
 import SeriesSelect from '../components/SeriesSelect.jsx'
 import StatCard from '../components/StatCard.jsx'
@@ -92,13 +91,9 @@ const TILES_BASE = [
 ]
 
 export default function Dashboard() {
-  const { user, updateProfile } = useAuth()
   const { serie, setSerie, historique } = useSimulation()
 
-  const prenomRaw = user?.prenom || user?.name?.split(' ')[0] || 'Bachelier(ère)'
-  const prenomAffiche = prenomRaw.charAt(0).toUpperCase() + prenomRaw.slice(1).toLowerCase()
-
-  const serieActive = serie || user?.bacSerie || null
+  const serieActive = serie || null
   const serieInfo = serieActive ? SERIE_HIGHLIGHTS[serieActive] : null
 
   // Filières prioritaires selon la série sélectionnée (top 3 en pertinence)
@@ -113,7 +108,6 @@ export default function Dashboard() {
 
   const handleSerieChange = (val) => {
     setSerie(val)
-    updateProfile({ bacSerie: val })
   }
 
   return (
@@ -123,13 +117,8 @@ export default function Dashboard() {
         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold tracking-wider uppercase">Bienvenue,</p>
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-royal-900 dark:text-white mt-0.5">
-            {prenomAffiche}
+            Bachelier(ère) 👋
           </h1>
-          {user?.bacSerie && (
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-              Série <span className="font-semibold text-royal-700 dark:text-royal-300">{user.bacSerie}</span>
-            </p>
-          )}
         </motion.div>
 
         {/* Sélecteur de série — met à jour les cartes en dessous */}

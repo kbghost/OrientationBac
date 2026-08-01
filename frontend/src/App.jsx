@@ -1,17 +1,14 @@
 import React, { Suspense, lazy } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import PageTransition from './components/PageTransition.jsx'
-import ProtectedRoute from './components/ProtectedRoute.jsx'
 import PageSkeleton from './components/PageSkeleton.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
-import { useAuth } from './context/AuthContext.jsx'
 
 const Landing = lazy(() => import('./pages/Landing.jsx'))
-const Onboarding = lazy(() => import('./pages/Onboarding.jsx'))
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'))
 const Saisie = lazy(() => import('./pages/simulateur/Saisie.jsx'))
 const Resultats = lazy(() => import('./pages/simulateur/Resultats.jsx'))
@@ -23,24 +20,22 @@ const DebouchesPro = lazy(() => import('./pages/DebouchesPro.jsx'))
 const Quiz = lazy(() => import('./pages/Quiz.jsx'))
 const Historique = lazy(() => import('./pages/Historique.jsx'))
 const Comparateur = lazy(() => import('./pages/Comparateur.jsx'))
-const Profil = lazy(() => import('./pages/Profil.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 export default function App() {
   const location = useLocation()
-  const { user } = useAuth()
 
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
       <Navbar />
-      <main className={`flex-1 ${user ? 'pb-20 md:pb-0' : ''}`}>
+      <main className="flex-1 pb-20 md:pb-0">
         <Suspense fallback={<PageSkeleton />}>
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
-              <Route path="/onboarding" element={<PageTransition><Onboarding /></PageTransition>} />
-              <Route path="/dashboard" element={<ProtectedRoute><PageTransition><Dashboard /></PageTransition></ProtectedRoute>} />
+              <Route path="/onboarding" element={<PageTransition><Landing /></PageTransition>} />
+              <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
               <Route path="/simulateur/saisie" element={<PageTransition><Saisie /></PageTransition>} />
               <Route path="/simulateur/resultats" element={<PageTransition><Resultats /></PageTransition>} />
               <Route path="/consultation/saisie" element={<PageTransition><ConsultationSaisie /></PageTransition>} />
@@ -49,16 +44,15 @@ export default function App() {
               <Route path="/universites" element={<PageTransition><Universites /></PageTransition>} />
               <Route path="/debouches-pro" element={<PageTransition><DebouchesPro /></PageTransition>} />
               <Route path="/quiz" element={<PageTransition><Quiz /></PageTransition>} />
-              <Route path="/historique" element={<ProtectedRoute><PageTransition><Historique /></PageTransition></ProtectedRoute>} />
+              <Route path="/historique" element={<PageTransition><Historique /></PageTransition>} />
               <Route path="/comparateur" element={<PageTransition><Comparateur /></PageTransition>} />
-              <Route path="/profil" element={<ProtectedRoute><PageTransition><Profil /></PageTransition></ProtectedRoute>} />
               <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>
           </AnimatePresence>
         </Suspense>
       </main>
       <Footer />
-      {user && <BottomNav />}
+      <BottomNav />
     </div>
   )
 }
