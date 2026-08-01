@@ -132,7 +132,6 @@ export default function ConsultationResultats() {
     }
   }, [matching])
 
-  if (!isPaid) return <Navigate to="/consultation/paywall" replace />
   if (!matching) return <Navigate to="/consultation/saisie" replace />
 
   const downloadPdf = () => {

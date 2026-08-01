@@ -51,6 +51,9 @@ export default function Navbar() {
         scrolled ? 'border-slate-200 dark:border-white/10 shadow-sm' : 'border-transparent'
       }`}
     >
+      <div className="bg-benin-gold text-royal-900 text-[11px] sm:text-xs text-center py-1.5 font-semibold px-4">
+        Conçu gratuitement par <strong className="font-extrabold uppercase">Kabirou Koulika</strong> | WhatsApp : <a href="https://wa.me/2290148767294" className="underline font-bold" target="_blank" rel="noreferrer">+229 01 48 76 72 94</a> | <a href="mailto:kabiroukoulika@gmail.com" className="underline font-bold">Email</a>
+      </div>
       <div className="flag-bar h-[3px] w-full" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2.5 font-display font-extrabold text-lg text-royal-900 dark:text-white shrink-0">
@@ -154,7 +157,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold bg-benin-gold text-royal-900 mb-1"
             >
-              <Sparkles size={16} /> Consultation Bourse — 200 FCFA
+              <Sparkles size={16} /> Consultation Bourse
             </Link>
             {[...links, ...quickLinks].map(l => (
               <NavLink

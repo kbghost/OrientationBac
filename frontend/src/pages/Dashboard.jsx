@@ -197,7 +197,7 @@ export default function Dashboard() {
           </div>
           <div className="flex-1 text-center sm:text-left relative">
             <span className="chip border-transparent bg-benin-gold text-royal-900 mb-2">
-              <Sparkles size={11} /> 300 FCFA
+              <Sparkles size={11} /> Trouver ma bourse
             </span>
             <h2 className="font-display font-extrabold text-2xl text-white">Trouver ma bourse</h2>
             <p className="text-sm text-slate-200 mt-1 max-w-xl">

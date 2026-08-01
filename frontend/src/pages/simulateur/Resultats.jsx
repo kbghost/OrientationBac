@@ -212,7 +212,7 @@ export default function Resultats() {
           </p>
         </div>
         <Link to="/consultation/saisie" className="btn-gold shrink-0 whitespace-nowrap">
-          Essayer (300 FCFA) <ArrowRight size={16} />
+          Essayer (Gratuit) <ArrowRight size={16} />
         </Link>
       </motion.div>
 

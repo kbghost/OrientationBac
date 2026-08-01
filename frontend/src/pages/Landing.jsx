@@ -10,7 +10,7 @@ import CountUp from '../components/CountUp.jsx'
 import { FILIERES, UNIVERSITES } from '../data/filieres.js'
 
 const FEATURES = [
-  { icon: Sparkles, title: 'Consultation Bourse', text: "Entrez toutes vos notes et votre passion : l'algorithme scanne toutes les filières et vous propose les 3 qui maximisent vos chances de bourse. (300 FCFA)", payant: true },
+  { icon: Sparkles, title: 'Consultation Bourse', text: "Entrez toutes vos notes et votre passion : l'algorithme scanne toutes les filières et vous propose les 3 qui maximisent vos chances de bourse.", payant: true },
   { icon: Calculator, title: 'Simulateur de choix', text: "La formule exacte du Guide MESRS appliquée à vos 3 choix, avec probabilités détaillées. 100% gratuit.", gratuit: true },
   { icon: TrendingUp, title: 'Probabilités intelligentes', text: "Un algorithme qui croise votre moyenne et la sélectivité réelle de chaque filière pour estimer vos vraies chances." },
   { icon: Scale, title: 'Comparateur de filières', text: "Mettez jusqu'à 3 filières côte à côte : quotas, matières, débouchés, en un coup d'œil." },
@@ -34,7 +34,7 @@ const TESTIMONIALS = [
 const FAQS = [
   { q: 'Ce site remplace-t-il apresmonbac.bj ?', a: "Non. OrientationBac est un outil indépendant de simulation. Vos choix définitifs doivent impérativement être saisis sur la plateforme officielle apresmonbac.bj." },
   { q: 'Les résultats sont-ils garantis ?', a: "Non, ce sont des estimations basées sur la formule officielle et un modèle de probabilité. Le classement final dépend de tous les candidats et est arrêté par la commission nationale de sélection." },
-  { q: "Qu'est-ce qui est gratuit et qu'est-ce qui est payant ?", a: "Le simulateur de choix (jusqu'à 3 filières, calcul de moyenne et probabilités) est 100% gratuit et illimité. Seule la Consultation Bourse — la recherche automatique parmi toutes les filières — coûte 300 FCFA, payable par Mobile Money (MTN ou Moov)." },
+  { q: "Qu'est-ce qui est gratuit et qu'est-ce qui est payant ?", a: "Tout le simulateur et la consultation sont désormais entièrement gratuits pour aider au maximum les nouveaux bacheliers !" },
   { q: 'Puis-je simuler plusieurs séries ?', a: "Oui, vous pouvez relancer autant de simulations gratuites que vous le souhaitez et consulter l'historique de chacune." },
 ]
 
@@ -171,7 +171,7 @@ export default function Landing() {
                   <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${f.payant ? 'bg-benin-gold text-royal-900' : 'bg-royal-700 text-benin-gold'}`}>
                     <f.icon size={20} />
                   </div>
-                  {f.payant && <span className="chip border-transparent bg-benin-gold text-royal-900">300 FCFA</span>}
+                  {f.payant && <span className="chip border-transparent bg-benin-gold text-royal-900">Nouveau</span>}
                   {f.gratuit && <span className="chip border-transparent bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">Gratuit</span>}
                 </div>
                 <h3 className="font-display font-bold">{f.title}</h3>
@@ -247,7 +247,7 @@ export default function Landing() {
             Créer ma simulation <ArrowRight size={18} />
           </Link>
           <p className="text-xs text-slate-300 mt-4 flex items-center justify-center gap-1">
-            <Users size={14} /> Simulateur 100% gratuit — la Consultation Bourse (recherche complète) est à 300 FCFA.
+            <Users size={14} /> Simulateur 100% gratuit — la Consultation Bourse (recherche complète) est également gratuite.
           </p>
         </motion.div>
       </section>
