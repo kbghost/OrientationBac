@@ -14,7 +14,10 @@ const items = [
 export default function BottomNav() {
   const location = useLocation()
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 dark:bg-royal-900/95 backdrop-blur border-t border-slate-200 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+    <nav 
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 dark:bg-royal-900/95 backdrop-blur border-t border-slate-200 dark:border-white/10 pb-[env(safe-area-inset-bottom)]"
+      style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 50 }}
+    >
       <div className="grid grid-cols-5">
         {items.map(item => {
           const active = location.pathname === item.to || location.pathname.startsWith(item.to.split('/saisie')[0] + '/')
