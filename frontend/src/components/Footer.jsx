@@ -40,7 +40,7 @@ export default function Footer() {
         <div>
           <h4 className="font-display font-bold mb-3 text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400">Contact</h4>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Pour contacter le dévellopeur : <br />
+            Pour contacter le développeur : <br />
             📞 <a href="tel:+2290148767294" className="hover:text-benin-gold">+229 01 48 76 72 94</a><br />
             ✉️ <a href="mailto:kabiroukoulika@gmail.com" className="hover:text-benin-gold">kabiroukoulika@gmail.com</a>
           </p>
