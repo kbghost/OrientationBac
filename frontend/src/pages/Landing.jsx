@@ -76,7 +76,7 @@ export default function Landing() {
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               className="badge bg-white/10 text-benin-gold mb-5"
             >
-              <ShieldCheck size={14} /> Basé sur le Guide MESRS 2024–2025
+              <ShieldCheck size={14} /> Basé sur le Guide MESRS 2026–2027
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}

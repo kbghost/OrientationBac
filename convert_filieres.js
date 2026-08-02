@@ -1,5 +1,5 @@
 // convert_filieres.js
-// Converts raw JSON data from Guide d'Orientation 2024-2025 to filieres.js format
+// Converts raw JSON data from Guide d'Orientation 2026-2027 to filieres.js format
 
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,7 @@ function parseMatieres(matStr, serie) {
   if (!matStr) return ['Maths', 'Francais', 'Anglais'];
   const raw = matStr.toLowerCase();
   const matieres = [];
-  
+
   if (raw.includes('maths') || raw.includes('mathématiques')) matieres.push('Maths');
   if (raw.includes('spct') || raw.includes('pct') || raw.includes('physique')) matieres.push('PCT');
   if (raw.includes('svt') || raw.includes('biologie')) matieres.push('SVT');
@@ -23,7 +23,7 @@ function parseMatieres(matStr, serie) {
   if (raw.includes('étude de cas') || raw.includes('etude de cas')) matieres.push('EtudeDeCas');
   if (raw.includes('allemand')) matieres.push('Allemand');
   if (raw.includes('espagnol')) matieres.push('Espagnol');
-  
+
   // Deduplicate and return top 3
   const unique = [...new Set(matieres)];
   return unique.slice(0, 3).length > 0 ? unique.slice(0, 3) : ['Maths', 'Francais', 'Anglais'];
@@ -42,7 +42,7 @@ function parseBacSeries(bacStr) {
       // Normalize known variants
       if (s === 'DEAT/(toutes options)' || s === 'DEAT (Toutes les options)' || s === 'DEAT/(Toutes les options)') return 'DEAT';
       if (s.startsWith('DT/') || s.startsWith('DT ')) return 'DT';
-      if (s === 'F' ) return 'F';
+      if (s === 'F') return 'F';
       if (s === 'EA') return 'DEAT';
       if (s === 'DEAT/AER') return 'DEAT';
       if (s.startsWith('DEAT/')) return 'DEAT';
@@ -68,7 +68,7 @@ function parseDebouches(debStr) {
 // =============================================
 function getSecteur(filiere, etablissement, debouches) {
   const text = (filiere + ' ' + etablissement + ' ' + debouches).toLowerCase();
-  
+
   if (/médecin|santé|infirmier|pharmacie|kinési|obstétric|nutrition|biomédical|radiolog|soins|chirurgi|sage-femme|vétérin|biomédicale|analyse biomédicale|surveillance épidémio/.test(text)) return 'Santé';
   if (/hydraulique|eau|hydrologie|assainissement|hydrogéo|écohydro|ecohydro|ressources en eau/.test(text)) return 'Environnement & Eau';
   if (/environnement|cadre de vie|forêt|reboisement|climatique|géomatique|écosystème|aires protégées/.test(text)) return 'Environnement & Eau';
@@ -82,7 +82,7 @@ function getSecteur(filiere, etablissement, debouches) {
   if (/agricol|agronomie|végétale|animale|élevage|aquaculture|pêche|forêt|alimentaire|agroalimentaire|semencière|piscicult|horticulture|foresterie|rural/.test(text)) return 'Agriculture & Agronomie';
   if (/lettres|langue|anglais|français|espagnol|allemand|chinois|journalisme|communication|audiovisuel|arts|musique|cinéma|dramatique|philosophie|socio|anthropologie|histoire|géographie|psychologie|éducation|patrimoine culturel/.test(text)) return 'Lettres, Langues & Communication';
   if (/enseignement|professeur|lycée|collège|normale supérieure|eps|sport|maths|physique-chimie|svt|physique chimie|mathématiques/.test(text)) return 'Sciences & Enseignement';
-  
+
   return 'Sciences & Enseignement';
 }
 
@@ -92,11 +92,11 @@ function getSecteur(filiere, etablissement, debouches) {
 const usedIds = new Set();
 function generateId(u, e, f) {
   const uClean = (u || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
-  const eWords = (e || '').toLowerCase().split(/[\s\(\)\/,]+/).filter(w => w.length > 2 && !['les','des','de','du','et','en','au','aux','la','le','un','une','pour'].includes(w));
+  const eWords = (e || '').toLowerCase().split(/[\s\(\)\/,]+/).filter(w => w.length > 2 && !['les', 'des', 'de', 'du', 'et', 'en', 'au', 'aux', 'la', 'le', 'un', 'une', 'pour'].includes(w));
   const eKey = eWords.slice(0, 2).join('-').replace(/[^a-z0-9-]/g, '').slice(0, 12);
-  const fWords = (f || '').toLowerCase().split(/[\s\(\)\/,]+/).filter(w => w.length > 2 && !['les','des','de','du','et','en','au','aux','la','le','un','une'].includes(w));
+  const fWords = (f || '').toLowerCase().split(/[\s\(\)\/,]+/).filter(w => w.length > 2 && !['les', 'des', 'de', 'du', 'et', 'en', 'au', 'aux', 'la', 'le', 'un', 'une'].includes(w));
   const fKey = fWords.slice(0, 3).join('-').replace(/[^a-z0-9-]/g, '').slice(0, 20);
-  
+
   let base = `${uClean}-${eKey}-${fKey}`.replace(/-+/g, '-').replace(/^-|-$/g, '');
   let id = base;
   let counter = 2;
@@ -130,10 +130,10 @@ function normalizeUniversite(u) {
 // =============================================
 function convert(rawData) {
   const filieres = [];
-  
+
   for (const item of rawData) {
     if (!item.f || !item.e) continue;
-    
+
     const universite = normalizeUniversite(item.u);
     const etablissement = item.e;
     const filiere = item.f;
@@ -145,7 +145,7 @@ function convert(rawData) {
     const debouches = parseDebouches(item.d || '');
     const secteur = getSecteur(filiere, etablissement, item.d || '');
     const id = generateId(universite, etablissement, filiere);
-    
+
     // Build matieresParSerie for mixed series
     const matStr = item.s || item.mat;
     let matieresParSerie = null;
@@ -153,7 +153,7 @@ function convert(rawData) {
       // Has variant matieres per series
       matieresParSerie = buildMatieresParSerie(matStr, bacArr);
     }
-    
+
     const entry = {
       id,
       universite,
@@ -168,14 +168,14 @@ function convert(rawData) {
       secteur,
       debouches,
     };
-    
+
     if (matieresParSerie) {
       entry.matieresParSerie = matieresParSerie;
     }
-    
+
     filieres.push(entry);
   }
-  
+
   return filieres;
 }
 
@@ -190,22 +190,22 @@ function detectType(etablissement, mode) {
 function buildMatieresParSerie(matStr, bacArr) {
   // Try to build series-specific matieres from the notation "X, Y/Z (serie)"
   const result = {};
-  
+
   // Handle common patterns like "Maths ou Etude de Cas (G)"
   if (matStr.includes('Etude de Cas') || matStr.includes('Etude de cas')) {
     const gSeries = bacArr.filter(b => ['G1', 'G2', 'G3'].includes(b));
     const otherSeries = bacArr.filter(b => !['G1', 'G2', 'G3'].includes(b));
-    
+
     if (gSeries.length > 0 && otherSeries.length > 0) {
       const baseMats = parseMatieres(matStr.replace(/ou Etude de Cas.*?(\)|,)/g, ''));
       const gMats = parseMatieres(matStr.replace(/Maths/gi, 'EtudeDeCas'));
-      
+
       for (const s of gSeries) {
         result[s] = ['EtudeDeCas', 'Francais', 'Anglais'];
       }
     }
   }
-  
+
   return Object.keys(result).length > 0 ? result : null;
 }
 
