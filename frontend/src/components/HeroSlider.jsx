@@ -96,7 +96,7 @@ export default function HeroSlider() {
               transition={{ delay: 0.2 }}
               className={`chip mt-3 border-transparent ${slide.accent}`}
             >
-              Bénin • Orientation 2024–2025
+              Bénin • Orientation 2026–2027
             </motion.span>
             <motion.h3
               initial={{ y: 14, opacity: 0 }}
